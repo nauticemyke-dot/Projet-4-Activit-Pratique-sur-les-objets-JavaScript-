@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 2</title>
+</head>
+<body>
+    <h1>Manipulation de nombres (Math)</h1>
+
+    <label for="nombreSaisi">Saisissez un nombre :</label>
+    <input type="number" id="nombreSaisi" oninput="calculerNombre()">
+    <br><br>
+
+    <p><strong>Racine carrée du nombre saisi :</strong> <span id="racineCarree"></span></p>
+    <p><strong>Nombre arrondi :</strong> <span id="nombreArrondi"></span></p>
+    
+    <hr>
+    
+    <button onclick="genererAleatoire()">Générer un nombre aléatoire entre 1 et 100</button>
+    <p><strong>Nombre Aléatoire entre 1 et 100 :</strong> <span id="resultatAleatoire1"></span></p>
+
+    <button onclick="genererAleatoire2(50, 150)">Générer un nombre aléatoire entre 50 et 150</button>
+    <p><strong>Nombre Aléatoire entre 50 et 150 :</strong> <span id="resultatAleatoire2"></span></p>
+
+    <script>
+        function calculerNombre() {
+            let nombre = parseFloat(document.getElementById('nombreSaisi').value);
+            
+            if (isNaN(nombre)) { return; }
+
+            document.getElementById('racineCarree').textContent = Math.sqrt(nombre);
+
+            document.getElementById('nombreArrondi').textContent = Math.round(nombre);
+        }
+
+        function Aleatoire() { 
+            return Math.floor(Math.random() * 100) + 1;
+        }
+        function genererAleatoire() {
+            document.getElementById('resultatAleatoire1').textContent = Aleatoire();
+        }
+
+        function Aleatoire2(min, max) { 
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        function genererAleatoire2(min, max) {
+            document.getElementById('resultatAleatoire2').textContent = Aleatoire2(min, max);
+        }
+    </script>
+</body>
+</html>

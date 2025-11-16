@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 5</title>
+</head>
+<body>
+    <h1>Manipulation de tableaux (Array)</h1>
+
+    <p>Tableau initial : <span id="arrayDisplay"></span></p>
+
+    <h2>Ajouter un nombre au tableau :</h2>
+    <input type="number" id="newNumber">
+    <button onclick="ajouterElement()">Ajouter</button>
+
+    <h2>Supprimer un nombre au tableau :</h2>
+    <input type="number" id="deleteNumber">
+    <button onclick="supprimerElement()">Supprimer</button>
+
+    <h2>Tableau trié dans l'ordre croissant :</h2>
+    <p id="sortedArrayDisplay"></p>
+
+    <script> 
+        let tableau = [10, 4, 7, 15, 2];
+        document.getElementById("arrayDisplay").textContent = tableau.join(", ");
+
+        function ajouterElement() {
+            const valeur = parseFloat(document.getElementById("newNumber").value);
+            if (!isNaN(valeur)) {
+                tableau.push(valeur);
+                afficherTableaux();
+            }
+        }
+
+        function supprimerElement() {
+            const valeur = parseFloat(document.getElementById("deleteNumber").value);
+            const index = tableau.indexOf(valeur);
+
+            if (index !== -1) {
+                tableau.splice(index, 1);
+                afficherTableaux();
+            }
+        }
+
+        function afficherTableaux() {
+            document.getElementById("arrayDisplay").textContent = tableau.join(", ");
+
+            const sorted = [...tableau].sort((a, b) => a - b);
+            document.getElementById("sortedArrayDisplay").textContent = sorted.join(", ");
+        }
+
+        afficherTableaux();
+    </script>
+</body>
+</html>

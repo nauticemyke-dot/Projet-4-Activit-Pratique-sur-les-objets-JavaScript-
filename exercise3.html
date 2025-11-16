@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 3</title>
+</head>
+<body>
+    <h1>Manipulation de dates (Date)</h1>
+
+    <label>Saisissez une date (JJ-MM-AAAA) :</label><br>
+    <input type="text" id="dateInput" placeholder="ex: 14-11-2025" oninput="processDate()"><br><br>
+
+    <p id="dayResult">Jour : </p>
+    <p id="monthResult">Mois : </p>
+    <p id="yearResult">Année : </p>
+    <p id="diffResult">Différence en jours avec aujourd'hui : </p>
+
+    <script>
+        function processDate() {
+            const input = document.getElementById("dateInput").value;
+            const parts = input.split('-');
+
+            if (parts.length === 3) {
+                const day = parseInt(parts[0], 10);
+                const month = parseInt(parts[1], 10) - 1;
+                const year = parseInt(parts[2], 10);
+
+                const dateObj = new Date(year, month, day);
+
+                if (!isNaN(dateObj)) {
+                    document.getElementById("dayResult").textContent = "Jour : " + dateObj.getDate();
+                    document.getElementById("monthResult").textContent = "Mois : " + (dateObj.getMonth() + 1);
+                    document.getElementById("yearResult").textContent = "Année : " + dateObj.getFullYear();
+
+                    const today = new Date();
+                    const diffTime = today - dateObj; 
+                    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                    document.getElementById("diffResult").textContent = "Différence en jours avec aujourd'hui : " + diffDays;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

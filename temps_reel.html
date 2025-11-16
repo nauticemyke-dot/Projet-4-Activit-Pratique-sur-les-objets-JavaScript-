@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 4</title>
+</head>
+<body>
+    <h1>Horloge en temps réel (Date)</h1>
+
+    <label>Heure système :</label><br>
+    <input type="text" id="timeInput" readonly><br><br>
+
+    <script>
+        function afficherHeure() {
+            const maintenant = new Date();
+
+            // Récupérer HH, MM, SS
+            let heures = String(maintenant.getHours()).padStart(2, '0');
+            let minutes = String(maintenant.getMinutes()).padStart(2, '0');
+            let secondes = String(maintenant.getSeconds()).padStart(2, '0');
+
+            const heureFormatee = `${heures}:${minutes}:${secondes}`;
+
+            document.getElementById("timeInput").value = heureFormatee;
+
+            setTimeout(afficherHeure, 1000);
+        }
+
+        afficherHeure();
+    </script>
+</body>
+</html>

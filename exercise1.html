@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 1</title>
+</head>
+<body>
+    <h1>Manipulation de chaînes de caractères (String)</h1>
+
+    <label for="chaineSaisie">Saisissez une chaîne de caractères :</label>
+    <input type="text" id="chaineSaisie" oninput="manipulerChaine()">
+    <br><br>
+
+    <p>Longueur de la chaîne : <span id="longueur"></span></p>
+    <p>Les trois premiers caractères : <span id="sousChaine"></span></p>
+
+    <script>
+        function manipulerChaine() {
+            let chaine = document.getElementById('chaineSaisie').value;
+
+            let longueur = chaine.length;
+            document.getElementById('longueur').textContent = longueur; 
+
+            let sousChaine = chaine.substring(0, 3);
+            document.getElementById('sousChaine').textContent = sousChaine; 
+        }
+    </script>
+</body>
+</html>
